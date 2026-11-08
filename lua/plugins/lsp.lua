@@ -222,6 +222,19 @@ return {
             mappings = { expand = '', jump_next = '', jump_prev = '' },
           })
 
+          -- Highlight tabstops like the built-in vim.snippet (Visual background)
+          -- instead of mini's default double underlines
+          local function snippet_hl()
+            local active, other = 'SnippetTabstopActive', 'SnippetTabstop'
+            vim.api.nvim_set_hl(0, 'MiniSnippetsCurrent', { link = active })
+            vim.api.nvim_set_hl(0, 'MiniSnippetsCurrentReplace', { link = active })
+            vim.api.nvim_set_hl(0, 'MiniSnippetsFinal', { link = other })
+            vim.api.nvim_set_hl(0, 'MiniSnippetsUnvisited', { link = other })
+            vim.api.nvim_set_hl(0, 'MiniSnippetsVisited', { link = other })
+          end
+          snippet_hl()
+          vim.api.nvim_create_autocmd('ColorScheme', { callback = snippet_hl })
+
           -- Reaching $0 ends the snippet and resumes the outer (nested) one,
           -- instead of wrapping around to the first tabstop
           vim.api.nvim_create_autocmd('User', {
