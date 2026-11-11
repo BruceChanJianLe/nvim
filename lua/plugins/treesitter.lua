@@ -67,7 +67,7 @@ return {
     opts = {},
     config = function()
       vim.api.nvim_set_hl(0, 'TreesitterContext', { link = 'PmenuSbar' })
-      vim.keymap.set({ 'n', 'v' }, '<leader>tc', '<cmd> TSContextToggle<CR>', { desc = '[T]oggle Treesitter [C]ontext' })
+      vim.keymap.set({ 'n', 'v' }, '<leader>tc', '<cmd>TSContext toggle<CR>', { desc = '[T]oggle Treesitter [C]ontext' })
     end
   },
 }
