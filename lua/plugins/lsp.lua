@@ -148,7 +148,7 @@ return {
         -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
 
         clangd = {
-          cmd = { 'clangd', '--header-insertion=never' },
+          cmd = { 'clangd', '--header-insertion=never', '--query-driver=/opt/homebrew/bin/g++-*' },
         },
         cmake = {},
         pylsp = {
